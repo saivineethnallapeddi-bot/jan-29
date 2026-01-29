@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Invictus College – Admissions 2026</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#8b1d1d;
+      --brand2:#b48a3a;
+      --ink:#0b1220;
+      --muted:#5b6475;
+      --bg1:#f7f4ef;
+      --bg2:#eef3fb;
+      --shadow:0 26px 80px rgba(2,6,23,.14);
+      --shadow2:0 12px 34px rgba(2,6,23,.10);
+    }
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(980px 540px at 10% 0%, rgba(139,29,29,.16), transparent 60%),
+        radial-gradient(900px 520px at 92% 8%, rgba(180,138,58,.14), transparent 60%),
+        radial-gradient(800px 520px at 50% 100%, rgba(37,99,235,.08), transparent 60%),
+        linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 60%, #f3f5f9 100%);
+      overflow-x:hidden;
+      -webkit-text-size-adjust:100%;
+    }
+    .container-xxl{ max-width:1240px; }
+
+    .navShell{
+      position:sticky; top:0; z-index:1000;
+      padding:12px 0;
+      background:linear-gradient(180deg, rgba(247,244,239,.92), rgba(247,244,239,.55));
+      backdrop-filter: blur(10px);
+    }
+    .navBar{
+      border-radius:22px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(255,255,255,.70);
+      box-shadow:0 10px 26px rgba(2,6,23,.08);
+    }
+    .brandMark{
+      width:50px;height:50px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(180,138,58,.36), rgba(139,29,29,.22));
+      border:2px solid rgba(139,29,29,.14);
+      font-weight:900;color:#5b3a10;font-size:22px;
+      box-shadow:0 18px 40px rgba(2,6,23,.12);
+      flex:0 0 auto;
+    }
+    .brandName{
+      font-weight:900;letter-spacing:.8px;font-size:18px;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      line-height:1.1;
+    }
+    .brandSub{font-size:12px;color:var(--muted);font-weight:700}
+    .navLink{
+      font-weight:900;
+      font-size:13px;
+      color:#273244 !important;
+      border-radius:999px;
+      padding:.55rem .85rem !important;
+      transition:.18s;
+    }
+    .navLink:hover{background:rgba(139,29,29,.10) !important; color:var(--brand) !important}
+    .navLink.active{background:rgba(139,29,29,.14) !important; color:var(--brand) !important}
+    .ctaBtn{
+      border-radius:999px;
+      font-weight:900;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+      padding:.70rem 1.05rem;
+      transition:.18s;
+    }
+    .ctaPrimary{
+      background:linear-gradient(135deg,var(--brand),#a82e2e);
+      color:#fff !important;
+      border:none;
+      box-shadow:0 14px 34px rgba(139,29,29,.22);
+    }
+    .ctaPrimary:hover{transform:translateY(-2px)}
+    .ctaGhost{
+      background:rgba(11,18,32,.06);
+      border:1px solid rgba(11,18,32,.10);
+      color:#0b1220 !important;
+    }
+    .ctaGhost:hover{background:rgba(11,18,32,.10); transform:translateY(-2px)}
+    .navbar-toggler{
+      border-radius:16px;
+      border:1px solid rgba(11,18,32,.10) !important;
+      padding:.55rem .65rem;
+      background:rgba(255,255,255,.85);
+    }
+
+    .hero{
+      min-height:calc(100vh - 120px);
+      border-radius:32px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.92), rgba(255,255,255,.18)),
+        url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2600&q=85") center/cover no-repeat;
+      position:relative;
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(900px 420px at 16% 0%, rgba(180,138,58,.25), transparent 60%),
+        radial-gradient(950px 460px at 92% 10%, rgba(139,29,29,.18), transparent 60%),
+        radial-gradient(900px 520px at 50% 110%, rgba(37,99,235,.08), transparent 60%);
+      pointer-events:none;
+    }
+    .heroInner{position:relative; padding:clamp(22px, 3vw, 46px)}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.80);
+      border:1px solid rgba(11,18,32,.08);
+      font-weight:900; font-size:12px;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:999px;
+      background:linear-gradient(135deg,var(--brand),var(--brand2));
+      box-shadow:0 0 0 5px rgba(139,29,29,.10);
+    }
+    .heroTitle{
+      font-size:clamp(34px, 4.4vw, 72px);
+      letter-spacing:-1.2px;
+      line-height:1.02;
+      font-weight:900;
+      margin-top:14px;
+    }
+    .tag{
+      display:inline-flex;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(11,18,32,.08);
+      font-weight:900;
+      font-size:11px;
+      color:#0b1220;
+    }
+
+    .floatShape{
+      position:absolute; border-radius:999px;
+      opacity:.9; mix-blend-mode:multiply; pointer-events:none;
+      box-shadow:0 22px 60px rgba(2,6,23,.12);
+      animation: drift 10s ease-in-out infinite;
+    }
+    .s1{width:220px;height:220px; left:-60px; top:70px;
+      background:radial-gradient(circle at 30% 30%, rgba(180,138,58,.65), rgba(180,138,58,.10), transparent 65%);
+      animation-duration: 11s;
+    }
+    .s2{width:180px;height:180px; right:-50px; top:90px;
+      background:radial-gradient(circle at 30% 30%, rgba(139,29,29,.60), rgba(139,29,29,.10), transparent 65%);
+      animation-duration: 13s;
+    }
+    .s3{width:260px;height:260px; right:12%; bottom:-110px;
+      background:radial-gradient(circle at 30% 30%, rgba(37,99,235,.35), rgba(37,99,235,.08), transparent 70%);
+      animation-duration: 15s;
+    }
+    @keyframes drift{
+      0%,100%{transform:translate3d(0,0,0)}
+      50%{transform:translate3d(0,-16px,0)}
+    }
+
+    .cardx{
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:24px;
+      box-shadow:var(--shadow2);
+      overflow:hidden;
+      transition:.22s;
+    }
+    .cardx:hover{transform:translateY(-7px)}
+    .imgCover{width:100%; height:240px; object-fit:cover; display:block}
+    .badgeFloat{
+      position:absolute; left:14px; bottom:14px;
+      background:rgba(0,0,0,.60); color:#fff;
+      padding:8px 14px; border-radius:999px;
+      font-size:11px; font-weight:900;
+      backdrop-filter: blur(10px);
+    }
+    .sectionCard{
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(255,255,255,.70);
+      border-radius:24px;
+      box-shadow:var(--shadow2);
+    }
+    .stepCard{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:20px;
+      box-shadow:var(--shadow2);
+      transition:.22s;
+      height:100%;
+    }
+    .stepCard:hover{transform:translateY(-6px)}
+    .num{
+      width:42px;height:42px;border-radius:16px;
+      display:grid;place-items:center;
+      font-weight:900;
+      background:linear-gradient(135deg,var(--brand),#a82e2e);
+      color:#fff;
+      box-shadow:0 14px 30px rgba(139,29,29,.20);
+      flex:0 0 auto;
+    }
+
+    /* Contact alignment FIX (premium) */
+    .contactShell{
+      background:linear-gradient(135deg, rgba(139,29,29,.06), rgba(37,99,235,.05));
+      border:1px solid rgba(0,0,0,.04);
+      border-radius:24px;
+      padding:18px;
+    }
+    .contactCard{
+      border-radius:22px;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow:var(--shadow2);
+      overflow:hidden;
+      height:100%;
+    }
+    .contactHead{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(0,0,0,.06);
+      background:linear-gradient(135deg, rgba(139,29,29,.06), rgba(180,138,58,.06));
+    }
+    .contactBody{ padding:18px; }
+    .form-control, .form-select{
+      border-radius:14px;
+      border:1px solid rgba(2,6,23,.12);
+      padding:.78rem .90rem;
+    }
+    .form-control:focus, .form-select:focus{
+      box-shadow:0 0 0 .25rem rgba(139,29,29,.10);
+      border-color:rgba(139,29,29,.35);
+    }
+
+    .footer{
+      background:#0b1220; color:#e5e7eb;
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow2);
+    }
+    .footer a{color:#cbd5e1; text-decoration:none}
+    .footer a:hover{color:#fff}
+    .soc{
+      width:44px;height:44px;border-radius:16px;
+      display:grid;place-items:center;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      transition:.18s;
+    }
+    .soc:hover{transform:translateY(-2px); background:rgba(255,255,255,.10)}
+    .soc svg{width:22px;height:22px}
+    .muted{color:var(--muted)}
+
+    @media (max-width: 991.98px){
+      .navbar-nav{padding-bottom:10px}
+      .hero{border-radius:26px}
+      .imgCover{height:210px}
+      .ctaBtn{width:100%}
+      .d-flex.gap-2.align-items-center.mt-3.mt-lg-0{width:100%}
+      .contactShell{padding:12px}
+    }
+    @media (max-width: 575.98px){
+      .brandSub{display:none}
+      .sectionCard{padding:22px !important}
+      .heroInner{padding:22px}
+    }
+
+    /* pages + payment flow (kept from previous version) */
+    .page{display:none; animation:fadeIn .25s ease both}
+    .page.show{display:block}
+    @keyframes fadeIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+    .payApp{
+      cursor:pointer;
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:20px;
+      background:#fff;
+      box-shadow:var(--shadow2);
+      transition:.18s;
+      height:100%;
+    }
+    .payApp:hover{transform:translateY(-3px)}
+    .payApp.active{outline:3px solid rgba(139,29,29,.16); border-color:rgba(139,29,29,.25)}
+    .iconBox{
+      width:44px;height:44px;border-radius:16px;
+      display:grid;place-items:center;
+      border:1px solid rgba(0,0,0,.08);
+      background:#fff;
+      box-shadow:0 10px 18px rgba(2,6,23,.08);
+      flex:0 0 auto;
+    }
+    .iconBox svg{width:24px;height:24px;display:block}
+    .successRing{
+      width:66px;height:66px;border-radius:22px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(16,185,129,.18), rgba(34,197,94,.10));
+      border:1px solid rgba(16,185,129,.25);
+      box-shadow:0 16px 34px rgba(2,6,23,.12);
+    }
+    .successRing svg{width:30px;height:30px}
+  </style>
+</head>
+
+<body>
+
+<div class="navShell">
+  <div class="container-xxl">
+    <nav class="navbar navbar-expand-lg navBar px-3 py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <div class="brandMark">I</div>
+        <div>
+          <div class="brandName">INVICTUS</div>
+          <div class="brandSub">College of Engineering & Technology • Since 1995</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto gap-1 mt-3 mt-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link navLink active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link navLink" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link navLink" href="#program">Programs</a></li>
+          <li class="nav-item"><a class="nav-link navLink" href="#placements">Placements</a></li>
+          <li class="nav-item"><a class="nav-link navLink" href="#payFlow">Payments</a></li>
+          <li class="nav-item"><a class="nav-link navLink" href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="d-flex gap-2 align-items-center mt-3 mt-lg-0">
+          <button class="btn ctaBtn ctaPrimary" type="button" onclick="goPayStart()">Payments</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<div class="container-xxl pb-4">
+
+  <!-- HERO -->
+  <section id="home" class="hero mt-2">
+    <div class="heroInner">
+      <div class="floatShape s1"></div>
+      <div class="floatShape s2"></div>
+      <div class="floatShape s3"></div>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-xl-7 col-lg-7">
+          <div class="pill"><span class="dot"></span> Admissions 2026 • Programs • Fees • UPI Payments</div>
+          <div class="heroTitle">
+            Invictus College<br>
+            <span style="color:var(--brand)">Admissions</span> 2026
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap mt-3">
+            <a class="btn ctaBtn ctaGhost" href="#program">Programs</a>
+            <button class="btn ctaBtn ctaPrimary" onclick="goPayStart()">Open Payments</button>
+            <a class="btn ctaBtn ctaGhost" href="#contact">Support</a>
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap mt-3">
+            <span class="tag">Labs</span>
+            <span class="tag">Projects</span>
+            <span class="tag">Internships</span>
+            <span class="tag">Placements</span>
+          </div>
+        </div>
+
+        <div class="col-xl-5 col-lg-5">
+          <div class="cardx position-relative">
+            <div class="position-relative">
+              <img class="imgCover" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=2600&q=85&auto=format&fit=crop" alt="Campus">
+              <span class="badgeFloat">Quick Summary</span>
+            </div>
+            <div class="p-4">
+              <div class="fw-black" style="font-weight:900; font-size:18px">Selected Program</div>
+              <div class="muted mt-1">Auto fee + breakdown + payment</div>
+
+              <div class="stepCard p-3 mt-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <div class="fw-bold">Program: <span id="miniBranch">CSE</span></div>
+                    <div class="muted small">Total: <b id="miniTotal">₹85,000</b></div>
+                  </div>
+                  <button class="btn ctaBtn ctaPrimary" onclick="goPayStart()">Pay</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="mt-4">
+    <div class="sectionCard p-4 p-lg-5">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+          <h2 class="fw-black" style="font-weight:900; font-size:34px">About Us</h2>
+          <p class="muted mt-2" style="line-height:1.9; font-size:14px">
+            Established in 1995, Invictus College focuses on practical learning, mentorship,
+            modern labs, projects, internships, and placement preparation.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <div class="stepCard p-3">
+                <div class="d-flex gap-2 align-items-start">
+                  <div class="num">01</div>
+                  <div>
+                    <div class="fw-black" style="font-weight:900">Strong Academics</div>
+                    <div class="muted small mt-1">Discipline + fundamentals + practice.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="stepCard p-3">
+                <div class="d-flex gap-2 align-items-start">
+                  <div class="num">02</div>
+                  <div>
+                    <div class="fw-black" style="font-weight:900">Modern Labs</div>
+                    <div class="muted small mt-1">Hands-on learning with updated tools.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="stepCard p-3">
+                <div class="d-flex gap-2 align-items-start">
+                  <div class="num">03</div>
+                  <div>
+                    <div class="fw-black" style="font-weight:900">Internships</div>
+                    <div class="muted small mt-1">Industry exposure + certificates.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="stepCard p-3">
+                <div class="d-flex gap-2 align-items-start">
+                  <div class="num">04</div>
+                  <div>
+                    <div class="fw-black" style="font-weight:900">Placements</div>
+                    <div class="muted small mt-1">Training + mock interviews + drives.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap mt-3">
+            <a class="btn ctaBtn ctaGhost" href="#program">Programs</a>
+            <button class="btn ctaBtn ctaPrimary" onclick="goPayStart()">Payments</button>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="cardx">
+            <div class="position-relative">
+              <img class="imgCover" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=2600&q=85&auto=format&fit=crop" alt="Campus">
+              <span class="badgeFloat" style="background:rgba(139,29,29,.82)">Since 1995</span>
+            </div>
+            <div class="p-4">
+              <div class="fw-black" style="font-weight:900; font-size:18px">Student Flow</div>
+              <div class="muted mt-1" style="line-height:1.9">
+                Select program → fee auto-fill → payment steps → success receipt.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="program" class="mt-4">
+    <div class="sectionCard p-4 p-lg-5">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="fw-black" style="font-weight:900; font-size:34px">Programs</h2>
+          <div class="muted mt-1">Search / filter and select a program</div>
+        </div>
+        <button class="btn ctaBtn ctaPrimary" onclick="programNext()">Next</button>
+      </div>
+
+      <div class="row g-2 mt-3">
+        <div class="col-lg-6">
+          <input id="programSearch" class="form-control" placeholder="Search (CSE / MBA / ECE / AI...)">
+        </div>
+        <div class="col-lg-3">
+          <select id="programFilter" class="form-select">
+            <option value="ALL" selected>All</option>
+            <option value="BTECH">B.Tech</option>
+            <option value="MBA">MBA</option>
+          </select>
+        </div>
+        <div class="col-lg-3">
+          <button class="btn ctaBtn ctaGhost w-100" onclick="resetPrograms()">Reset</button>
+        </div>
+      </div>
+
+      <div id="programGrid" class="row g-3 mt-1"></div>
+
+      <div class="stepCard p-4 mt-4" style="background:linear-gradient(135deg, rgba(139,29,29,.08), rgba(37,99,235,.06))">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div>
+            <div class="fw-black" style="font-weight:900; font-size:16px">Fee Breakdown</div>
+            <div class="muted small mt-1">Select options and total updates automatically</div>
+          </div>
+          <button class="btn ctaBtn ctaPrimary" onclick="programNext()">Continue</button>
+        </div>
+
+        <div class="row g-3 mt-2">
+          <div class="col-lg-4">
+            <div class="stepCard p-3">
+              <div class="fw-black" style="font-weight:900">Tuition</div>
+              <div class="muted mt-1">₹ <span id="bdTuition">85,000</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="stepCard p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-black" style="font-weight:900">Hostel</div>
+                  <div class="muted small">Add hostel fee</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="optHostel">
+                </div>
+              </div>
+              <div class="muted mt-2">₹ <span id="bdHostel">0</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="stepCard p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-black" style="font-weight:900">Transport</div>
+                  <div class="muted small">Add transport fee</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="optTransport">
+                </div>
+              </div>
+              <div class="muted mt-2">₹ <span id="bdTransport">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stepCard p-3 mt-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="muted small">
+              Program: <b id="chosenBranch">CSE</b>
+            </div>
+            <div style="font-weight:900; font-size:18px">
+              Total: ₹ <span id="bdTotal">85,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PLACEMENTS -->
+  <section id="placements" class="mt-4">
+    <div class="sectionCard p-4 p-lg-5">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="fw-black" style="font-weight:900; font-size:34px">Placements & Career Support</h2>
+          <div class="muted mt-1">Click any card to open details</div>
+        </div>
+        <button class="btn ctaBtn ctaPrimary" onclick="goPayStart()">Pay</button>
+      </div>
+
+      <div class="row g-3 mt-3">
+        <div class="col-lg-4">
+          <div class="cardx h-100" role="button"
+               onclick="openPlacement('Resume + Portfolio Support','ATS resume building, LinkedIn setup, portfolio templates, and 1:1 review.','Resume templates, review sessions, LinkedIn checklist, portfolio guidance','Strong profile for internships and placements')">
+            <div class="position-relative">
+              <img class="imgCover" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=2600&q=85&auto=format&fit=crop" alt="Resume">
+              <span class="badgeFloat">Resume</span>
+            </div>
+            <div class="p-4">
+              <div class="fw-black" style="font-weight:900; font-size:18px">Resume + Portfolio</div>
+              <div class="muted mt-1">ATS resume + LinkedIn + portfolio.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="cardx h-100" role="button"
+               onclick="openPlacement('Mock Interviews (HR + Technical)','Weekly mock interviews with feedback sheets and improvement plan.','Mock rounds, feedback sheet, improvement plan','Better confidence and performance')">
+            <div class="position-relative">
+              <img class="imgCover" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=2600&q=85&auto=format&fit=crop" alt="Interviews">
+              <span class="badgeFloat" style="background:rgba(37,99,235,.75)">Interviews</span>
+            </div>
+            <div class="p-4">
+              <div class="fw-black" style="font-weight:900; font-size:18px">Mock Interviews</div>
+              <div class="muted mt-1">HR + technical practice.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="cardx h-100" role="button"
+               onclick="openPlacement('Hiring Drives + Training','Aptitude, coding practice, eligibility support and drive updates.','Training plan, drive alerts, eligibility guidance','More opportunities to get placed')">
+            <div class="position-relative">
+              <img class="imgCover" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=2600&q=85&auto=format&fit=crop" alt="Drives">
+              <span class="badgeFloat" style="background:rgba(180,138,58,.85)">Drives</span>
+            </div>
+            <div class="p-4">
+              <div class="fw-black" style="font-weight:900; font-size:18px">Hiring Drives</div>
+              <div class="muted mt-1">Partner drives + eligibility.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section id="payFlow" class="mt-4">
+    <div class="sectionCard p-4 p-lg-5">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="fw-black" style="font-weight:900; font-size:34px">Payments</h2>
+          <div class="muted mt-1">Program and breakdown auto-fill</div>
+        </div>
+      </div>
+
+      <div id="payPage1" class="page show mt-3">
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="stepCard p-4">
+              <div class="fw-black" style="font-weight:900; font-size:16px">Step 1: Choose App</div>
+
+              <div class="row g-2 mt-3">
+                <div class="col-md-4">
+                  <div class="payApp p-3 d-flex align-items-center gap-2 active" onclick="selectApp('gpay', this)">
+                    <div class="iconBox">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M6.2 12.1c0-3.2 2.4-5.6 5.5-5.6 1.6 0 2.9.6 3.9 1.6l-1.1 1.1c-.7-.7-1.6-1.1-2.8-1.1-2.2 0-3.9 1.7-3.9 4 0 2.3 1.7 4 3.9 4 2 0 3.1-1.1 3.3-2.6h-3.3v-1.5H17c.1.3.1.7.1 1.1 0 2.8-1.9 4.7-5.3 4.7-3.1 0-5.6-2.4-5.6-5.7Z" fill="#4285F4"/>
+                        <path d="M18.3 12.6v-1.5h1.5V9.6h1.5v1.5h1.5v1.5h-1.5v1.5h-1.5v-1.5h-1.5Z" fill="#34A853"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="fw-black" style="font-weight:900">GPay</div>
+                      <div class="muted small">Google Pay</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="payApp p-3 d-flex align-items-center gap-2" onclick="selectApp('phonepe', this)">
+                    <div class="iconBox">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2Z" fill="#5F259F"/>
+                        <path d="M10.2 7.2h4.5c1.6 0 2.8 1.2 2.8 2.7 0 1.6-1.2 2.8-2.8 2.8h-1.6v4H10.2V7.2Zm3.7 4.2c.7 0 1.2-.6 1.2-1.3 0-.7-.5-1.3-1.2-1.3h-1.2v2.6h1.2Z" fill="#fff"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="fw-black" style="font-weight:900">PhonePe</div>
+                      <div class="muted small">UPI Payment</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="payApp p-3 d-flex align-items-center gap-2" onclick="selectApp('paytm', this)">
+                    <div class="iconBox">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2.2" y="4" width="19.6" height="16" rx="3.2" fill="#E6F7FF" stroke="#00BAF2"/>
+                        <path d="M6.6 15.7V8.3h3.1c1.7 0 2.8 1.1 2.8 2.6 0 1.5-1.1 2.6-2.8 2.6H8.2v2.2H6.6Zm3-3.6c.7 0 1.2-.5 1.2-1.2s-.5-1.2-1.2-1.2H8.2v2.4h1.4Z" fill="#00BAF2"/>
+                        <path d="M14 15.7V8.3h1.6v7.4H14Zm3.1 0V8.3h1.6v7.4h-1.6Z" fill="#002E6E"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="fw-black" style="font-weight:900">Paytm</div>
+                      <div class="muted small">Wallet + UPI</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2 flex-wrap mt-3">
+                <button class="btn ctaBtn ctaPrimary" onclick="toPayDetails()">Next</button>
+                <a class="btn ctaBtn ctaGhost" href="#program">Back</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="stepCard p-4">
+              <div class="fw-black" style="font-weight:900; font-size:16px">Selected Fee</div>
+              <div class="muted small mt-2" style="line-height:1.9">
+                Program: <b id="payBranch">CSE</b><br>
+                Tuition: ₹ <b id="payTuition">85,000</b><br>
+                Hostel: ₹ <b id="payHostel">0</b><br>
+                Transport: ₹ <b id="payTransport">0</b><br>
+                Total: ₹ <b id="payAmount">85,000</b>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="payPage2" class="page mt-3">
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="stepCard p-4">
+              <div class="fw-black" style="font-weight:900; font-size:16px">Step 2: Details</div>
+              <div class="muted small mt-1">Selected app: <span id="selApp" class="fw-bold"></span></div>
+
+              <div class="mt-3">
+                <label class="form-label small fw-bold">College UPI ID</label>
+                <input id="upiId" class="form-control" value="YOUR_REAL_UPI@BANK">
+              </div>
+              <div class="mt-2">
+                <label class="form-label small fw-bold">Student Name</label>
+                <input id="payerName" class="form-control" placeholder="Student name">
+              </div>
+              <div class="mt-2">
+                <label class="form-label small fw-bold">Amount</label>
+                <input id="amount" type="number" class="form-control" readonly>
+              </div>
+              <div class="mt-2">
+                <label class="form-label small fw-bold">Reference</label>
+                <input id="note" class="form-control" readonly>
+              </div>
+
+              <div class="d-flex gap-2 flex-wrap mt-3">
+                <button class="btn ctaBtn ctaPrimary" onclick="toPayConfirm()">Next</button>
+                <button class="btn ctaBtn ctaGhost" onclick="toPayStart()">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="stepCard p-4">
+              <div class="fw-black" style="font-weight:900; font-size:16px">Note</div>
+              <div class="muted small mt-2" style="line-height:1.9">
+                The amount is auto-filled based on your selected program and options.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="payPage3" class="page mt-3">
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="stepCard p-4">
+              <div class="fw-black" style="font-weight:900; font-size:16px">Step 3: Pay</div>
+
+              <div class="d-flex gap-2 flex-wrap mt-3">
+                <button class="btn ctaBtn ctaPrimary" onclick="payUPI()">Open App</button>
+                <button class="btn ctaBtn ctaGhost" onclick="generateQR()">Generate QR</button>
+                <button class="btn ctaBtn ctaGhost" onclick="copyUPI()">Copy UPI</button>
+                <button class="btn ctaBtn ctaGhost" onclick="toPayDetails()">Back</button>
+              </div>
+
+              <div id="qrBox" class="mt-3 p-3 rounded-4 border bg-light">
+                <div class="fw-black" style="font-weight:900">QR will appear here</div>
+                <div class="text-secondary small">Click “Generate QR”</div>
+              </div>
+
+              <div class="mt-3">
+                <button class="btn ctaBtn ctaPrimary w-100" onclick="markPaidDemo()">
+                  Payment Done → Success
+                </button>
+                <div class="muted small mt-2">
+                  Real payment verification requires a backend.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="stepCard p-4">
+              <div class="fw-black" style="font-weight:900; font-size:16px">Confirm</div>
+              <div class="muted small mt-2" style="line-height:1.9">
+                Program: <b id="finalBranch">CSE</b><br>
+                Tuition: ₹ <b id="finalTuition">85,000</b><br>
+                Hostel: ₹ <b id="finalHostel">0</b><br>
+                Transport: ₹ <b id="finalTransport">0</b><br>
+                Total: ₹ <b id="finalAmount">85,000</b><br>
+                Reference: <b id="finalNote">Fees - CSE</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="payPage4" class="page mt-3">
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="stepCard p-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="successRing">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20 7L10.5 16.5L4 10.5" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="fw-black" style="font-weight:900; font-size:18px">Payment Successful ✅</div>
+                  <div class="muted small">Receipt generated</div>
+                </div>
+              </div>
+
+              <div class="stepCard p-3 mt-3">
+                <div class="fw-black" style="font-weight:900">Receipt</div>
+                <div class="muted small mt-2" style="line-height:1.9">
+                  Txn ID: <b id="txnId">INV-</b><br>
+                  Program: <b id="sProg">CSE</b><br>
+                  Total: ₹ <b id="sAmt">85,000</b><br>
+                  Date: <b id="sDate"></b>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2 flex-wrap mt-3">
+                <a class="btn ctaBtn ctaGhost" href="#program">Programs</a>
+                <a class="btn ctaBtn ctaPrimary" href="#contact">Support</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="stepCard p-4">
+              <div class="fw-black" style="font-weight:900; font-size:16px">Support</div>
+              <div class="muted small mt-2" style="line-height:1.9">
+                Save your payment screenshot and share it with the admissions office.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT (FIXED ALIGNMENT + PREMIUM) -->
+  <section id="contact" class="mt-4">
+    <div class="sectionCard p-4 p-lg-5">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="fw-black" style="font-weight:900; font-size:34px">Contact & Support</h2>
+          <div class="muted mt-1">WhatsApp • Office Address • Map • Enquiry</div>
+        </div>
+        <a class="btn ctaBtn ctaPrimary" target="_blank" rel="noopener"
+           href="https://wa.me/919XXXXXXXXX?text=Hello%20Invictus%20Admissions%2C%20I%20need%20help%20with%20admissions%20and%20fees.">
+          WhatsApp Now
+        </a>
+      </div>
+
+      <div class="contactShell mt-3">
+        <div class="row g-3 align-items-stretch">
+          <!-- LEFT -->
+          <div class="col-lg-6 d-flex">
+            <div class="contactCard w-100">
+              <div class="contactHead">
+                <div class="fw-black" style="font-weight:900; font-size:16px">Support Desk</div>
+                <div class="muted small">Fast response on WhatsApp</div>
+              </div>
+
+              <div class="contactBody">
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <div class="stepCard p-3">
+                      <div class="fw-black" style="font-weight:900">Phone</div>
+                      <div class="muted small mt-1">+91 9XXXXXXXXX</div>
+                      <a class="btn ctaBtn ctaGhost w-100 mt-2" href="tel:+919XXXXXXXXX">Call</a>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="stepCard p-3">
+                      <div class="fw-black" style="font-weight:900">Email</div>
+                      <div class="muted small mt-1">admissions@invictus.edu</div>
+                      <a class="btn ctaBtn ctaGhost w-100 mt-2" href="mailto:admissions@invictus.edu">Email</a>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="stepCard p-3">
+                      <div class="fw-black" style="font-weight:900">Office Address</div>
+                      <div class="muted small mt-1" style="line-height:1.85">
+                        Invictus College of Engineering & Technology,<br>
+                        Hyderabad, Telangana<br>
+                        Mon–Sat: 9AM–5PM
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden border">
+                      <iframe
+                        src="YOUR_GOOGLE_MAPS_EMBED_LINK_HERE"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen></iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="col-lg-6 d-flex">
+            <div class="contactCard w-100">
+              <div class="contactHead">
+                <div class="fw-black" style="font-weight:900; font-size:16px">Enquiry Form</div>
+                <div class="muted small">Submit and we will contact you</div>
+              </div>
+
+              <div class="contactBody">
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">Name</label>
+                    <input id="enName" class="form-control" placeholder="Full name">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">Phone</label>
+                    <input id="enPhone" class="form-control" placeholder="+91...">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-bold">Email</label>
+                    <input id="enEmail" class="form-control" placeholder="you@example.com">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-bold">Message</label>
+                    <textarea id="enMsg" class="form-control" rows="5" placeholder="Program / fee / hostel / transport"></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="stepCard p-3" style="background:linear-gradient(135deg, rgba(139,29,29,.06), rgba(180,138,58,.06))">
+                      <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center">
+                        <div class="muted small" style="line-height:1.8">
+                          Selected Program: <b id="contactProg">CSE</b><br>
+                          Total Fee: ₹ <b id="contactTotal">85,000</b>
+                        </div>
+                        <button class="btn ctaBtn ctaPrimary" type="button" onclick="submitEnquiryDemo()">Submit</button>
+                      </div>
+                      <div class="muted small mt-2">Demo only. Backend connection can be added.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 d-flex gap-2 flex-wrap">
+                    <button class="btn ctaBtn ctaGhost flex-fill" type="button" onclick="goPayStart()">Payments</button>
+                    <a class="btn ctaBtn ctaGhost flex-fill" target="_blank" rel="noopener"
+                       href="https://wa.me/919XXXXXXXXX?text=Hello%20Invictus%20Admissions%2C%20I%20want%20admission%20details.">
+                      WhatsApp
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer mt-4">
+    <div class="p-4 p-lg-5">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="fw-black" style="font-weight:900; font-size:18px">Invictus College</div>
+          <div class="muted mt-2" style="color:#cbd5e1!important; line-height:1.8">
+            Admissions 2026 • Programs • Fees • Payments
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap mt-3">
+            <a class="soc" target="_blank" rel="noopener" aria-label="WhatsApp"
+               href="https://wa.me/919XXXXXXXXX?text=Hello%20Invictus%20Admissions%2C%20I%20need%20help%20with%20admissions.">
+              <svg viewBox="0 0 24 24"><path fill="#e5e7eb"
+                d="M12 2.2A9.8 9.8 0 0 0 2.2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.5.8 3 .1 4.7.1A9.8 9.8 0 0 0 21.8 12 9.8 9.8 0 0 0 12 2.2Zm5.7 13.5c-.2.6-1 1.1-1.6 1.2-.4.1-.8.1-1.3 0-.3 0-.6-.1-1-.2-1.7-.6-3.2-1.7-4.4-3.2-.7-.9-1.3-1.9-1.4-3 0-.7.2-1.4.7-1.8l.5-.2c.2 0 .4 0 .5.3l.8 1.9c.1.2.1.4 0 .6l-.3.5c-.1.1-.2.3-.1.5.3.7 1.5 2.1 2.9 2.6.2.1.4 0 .6-.1l.7-.8c.2-.2.4-.2.6-.1l2 .9c.2.1.3.3.2.5Z"/></svg>
+            </a>
+            <a class="soc" target="_blank" rel="noopener" aria-label="Instagram" href="https://instagram.com/YOUR_INSTAGRAM_ID">
+              <svg viewBox="0 0 24 24"><path fill="#e5e7eb"
+                d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm9 2h-9A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9A3.5 3.5 0 0 0 20 16.5v-9A3.5 3.5 0 0 0 16.5 4Zm-4.5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.7 6.8a.8.8 0 1 1-.8-.8.8.8 0 0 1 .8.8Z"/></svg>
+            </a>
+            <a class="soc" target="_blank" rel="noopener" aria-label="YouTube" href="https://www.youtube.com/@YOUR_CHANNEL">
+              <svg viewBox="0 0 24 24"><path fill="#e5e7eb"
+                d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8ZM10 15.2V8.8L16 12l-6 3.2Z"/></svg>
+            </a>
+            <a class="soc" target="_blank" rel="noopener" aria-label="LinkedIn" href="https://www.linkedin.com/school/YOUR_COLLEGE/">
+              <svg viewBox="0 0 24 24"><path fill="#e5e7eb"
+                d="M6.5 6.8a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM4.8 21V8.6h3.4V21H4.8Zm5.5 0V8.6h3.2v1.7h.1c.4-.9 1.5-1.9 3.2-1.9 3.4 0 4 2.2 4 5.1V21h-3.4v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21h-3.4Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="fw-black" style="font-weight:900">Quick Links</div>
+          <div class="d-grid gap-2 mt-2">
+            <a href="#about">About</a>
+            <a href="#program">Programs</a>
+            <a href="#placements">Placements</a>
+            <a href="#payFlow">Payments</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-4 py-3 border-top" style="border-color:rgba(255,255,255,.10)!important">
+      <div class="container-xxl d-flex justify-content-between flex-wrap gap-2">
+        <small style="color:#cbd5e1">© 2026 Invictus College</small>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- PLACEMENTS MODAL -->
+<div class="modal fade" id="placeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0" style="box-shadow:0 28px 90px rgba(2,6,23,.25)">
+      <div class="modal-header" style="background:linear-gradient(135deg, rgba(139,29,29,.10), rgba(180,138,58,.10))">
+        <h5 class="modal-title fw-black" id="placeTitle" style="font-weight:900">Placements</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-secondary" id="placeDesc" style="line-height:1.9"></p>
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <div class="stepCard p-3">
+              <div class="fw-black" style="font-weight:900">What you get</div>
+              <div class="text-secondary small mt-2" id="placeGet" style="line-height:1.85"></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="stepCard p-3">
+              <div class="fw-black" style="font-weight:900">Outcome</div>
+              <div class="text-secondary small mt-2" id="placeOut" style="line-height:1.85"></div>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mt-3">
+          <button class="btn ctaBtn ctaPrimary" type="button" data-bs-dismiss="modal" onclick="goPayStart()">Pay</button>
+          <a class="btn ctaBtn ctaGhost" href="#contact" data-bs-dismiss="modal">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index:1080">
+  <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-pill" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body fw-bold" id="toastText">Done</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',(e)=>{
+      const href=a.getAttribute('href');
+      if(href && href.length>1){
+        const el=document.querySelector(href);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:"smooth", block:"start"}); }
+      }
+    });
+  });
+
+  // Nav active
+  const navLinks = [...document.querySelectorAll('.navLink')];
+  const sections = ['home','about','program','placements','payFlow','contact'].map(id=>document.getElementById(id));
+  function setActive(){
+    const y = window.scrollY + 140;
+    let current = 'home';
+    for(const s of sections){ if(s && s.offsetTop <= y) current = s.id; }
+    navLinks.forEach(l=>{
+      const id = (l.getAttribute('href')||'').replace('#','');
+      l.classList.toggle('active', id===current);
+    });
+  }
+  window.addEventListener('scroll', setActive);
+  setActive();
+
+  // Toast
+  const toastEl = document.getElementById('liveToast');
+  const toastText = document.getElementById('toastText');
+  const toast = new bootstrap.Toast(toastEl, {delay: 1400});
+  function showToast(msg){ toastText.textContent = msg; toast.show(); }
+  window.showToast = showToast;
+
+  // Program data (edit fees here)
+  const programData = [
+    {code:"CSE", title:"Computer Science Engineering", type:"BTECH", tuition:85000, hostel:65000, transport:18000, img:"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=2600&q=85&auto=format&fit=crop"},
+    {code:"AI/DS", title:"AI / Data Science", type:"BTECH", tuition:95000, hostel:65000, transport:18000, img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=2600&q=85&auto=format&fit=crop"},
+    {code:"ECE", title:"Electronics & Communication", type:"BTECH", tuition:78000, hostel:65000, transport:18000, img:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=2600&q=85&auto=format&fit=crop"},
+    {code:"MECH", title:"Mechanical Engineering", type:"BTECH", tuition:72000, hostel:65000, transport:18000, img:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=2600&q=85&auto=format&fit=crop"},
+    {code:"CIVIL", title:"Civil Engineering", type:"BTECH", tuition:68000, hostel:65000, transport:18000, img:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=2600&q=85&auto=format&fit=crop"},
+    {code:"MBA", title:"MBA", type:"MBA", tuition:60000, hostel:55000, transport:16000, img:"https://images.unsplash.com/photo-1556761175-4b46a572b786?w=2600&q=85&auto=format&fit=crop"}
+  ];
+
+  // State
+  let selectedProgram = {...programData[0]};
+  let optHostel = false;
+  let optTransport = false;
+  let selectedApp = "gpay";
+
+  function formatINR(n){
+    try { return new Intl.NumberFormat('en-IN').format(Number(n||0)); }
+    catch(e){ return String(n||0); }
+  }
+
+  function computeBreakdown(){
+    const tuition = selectedProgram.tuition;
+    const hostel = optHostel ? selectedProgram.hostel : 0;
+    const transport = optTransport ? selectedProgram.transport : 0;
+    const total = tuition + hostel + transport;
+    return {tuition, hostel, transport, total};
+  }
+
+  function renderPrograms(){
+    const q = (document.getElementById('programSearch').value || '').trim().toLowerCase();
+    const f = document.getElementById('programFilter').value;
+
+    const grid = document.getElementById('programGrid');
+    grid.innerHTML = "";
+
+    const items = programData.filter(p=>{
+      const matchQ = !q || (p.code.toLowerCase().includes(q) || p.title.toLowerCase().includes(q));
+      const matchF = (f==="ALL") || (p.type===f);
+      return matchQ && matchF;
+    });
+
+    items.forEach(p=>{
+      const col = document.createElement('div');
+      col.className = "col-lg-4";
+      const isSel = p.code === selectedProgram.code;
+
+      col.innerHTML = `
+        <div class="cardx h-100" role="button" style="${isSel ? 'outline:3px solid rgba(139,29,29,.22);' : ''}">
+          <div class="position-relative">
+            <img class="imgCover" src="${p.img}" alt="${p.code}">
+            <span class="badgeFloat">${p.code} • ₹${formatINR(p.tuition)}</span>
+          </div>
+          <div class="p-4">
+            <div class="fw-black" style="font-weight:900; font-size:18px">${p.title}</div>
+            <div class="muted mt-1">Tuition: ₹${formatINR(p.tuition)}</div>
+            <div class="muted small mt-2">Hostel: ₹${formatINR(p.hostel)} • Transport: ₹${formatINR(p.transport)}</div>
+          </div>
+        </div>
+      `;
+
+      col.querySelector('.cardx').addEventListener('click', ()=>{
+        selectedProgram = {...p};
+        optHostel = false;
+        optTransport = false;
+        document.getElementById('optHostel').checked = false;
+        document.getElementById('optTransport').checked = false;
+        syncAll();
+        renderPrograms();
+        showToast(p.code + " selected ✅");
+      });
+
+      grid.appendChild(col);
+    });
+  }
+
+  function syncAll(){
+    const b = computeBreakdown();
+    document.getElementById('miniBranch').textContent = selectedProgram.code;
+    document.getElementById('miniTotal').textContent = "₹" + formatINR(b.total);
+
+    document.getElementById('bdTuition').textContent = formatINR(b.tuition);
+    document.getElementById('bdHostel').textContent = formatINR(b.hostel);
+    document.getElementById('bdTransport').textContent = formatINR(b.transport);
+    document.getElementById('bdTotal').textContent = formatINR(b.total);
+    document.getElementById('chosenBranch').textContent = selectedProgram.code;
+
+    document.getElementById('payBranch').textContent = selectedProgram.code;
+    document.getElementById('payTuition').textContent = formatINR(b.tuition);
+    document.getElementById('payHostel').textContent = formatINR(b.hostel);
+    document.getElementById('payTransport').textContent = formatINR(b.transport);
+    document.getElementById('payAmount').textContent = formatINR(b.total);
+
+    document.getElementById('amount').value = String(b.total);
+    const note = `Fees - ${selectedProgram.code} | Tuition:${b.tuition} Hostel:${b.hostel} Transport:${b.transport}`;
+    document.getElementById('note').value = note;
+
+    document.getElementById('finalBranch').textContent = selectedProgram.code;
+    document.getElementById('finalTuition').textContent = formatINR(b.tuition);
+    document.getElementById('finalHostel').textContent = formatINR(b.hostel);
+    document.getElementById('finalTransport').textContent = formatINR(b.transport);
+    document.getElementById('finalAmount').textContent = formatINR(b.total);
+    document.getElementById('finalNote').textContent = `Fees - ${selectedProgram.code}`;
+
+    // Contact summary (new)
+    const cp = document.getElementById('contactProg');
+    const ct = document.getElementById('contactTotal');
+    if(cp) cp.textContent = selectedProgram.code;
+    if(ct) ct.textContent = formatINR(b.total);
+  }
+
+  document.getElementById('optHostel').addEventListener('change', (e)=>{
+    optHostel = !!e.target.checked;
+    syncAll();
+    showToast(optHostel ? "Hostel added" : "Hostel removed");
+  });
+  document.getElementById('optTransport').addEventListener('change', (e)=>{
+    optTransport = !!e.target.checked;
+    syncAll();
+    showToast(optTransport ? "Transport added" : "Transport removed");
+  });
+
+  document.getElementById('programSearch').addEventListener('input', renderPrograms);
+  document.getElementById('programFilter').addEventListener('change', renderPrograms);
+
+  function resetPrograms(){
+    document.getElementById('programSearch').value = "";
+    document.getElementById('programFilter').value = "ALL";
+    renderPrograms();
+    showToast("Reset ✅");
+  }
+  window.resetPrograms = resetPrograms;
+
+  function programNext(){ goPayStart(); }
+  window.programNext = programNext;
+
+  function showPage(n){
+    document.getElementById('payPage1').classList.toggle('show', n===1);
+    document.getElementById('payPage2').classList.toggle('show', n===2);
+    document.getElementById('payPage3').classList.toggle('show', n===3);
+    document.getElementById('payPage4').classList.toggle('show', n===4);
+  }
+
+  function selectApp(app, el){
+    selectedApp = app;
+    document.querySelectorAll('.payApp').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+    showToast(app.toUpperCase()+" selected");
+  }
+  window.selectApp = selectApp;
+
+  function goPayStart(){
+    syncAll();
+    document.getElementById('payFlow').scrollIntoView({behavior:'smooth', block:'start'});
+    showPage(1);
+    showToast("Payments opened");
+  }
+  window.goPayStart = goPayStart;
+
+  function toPayStart(){ showPage(1); showToast("Step 1"); }
+  function toPayDetails(){
+    document.getElementById('selApp').textContent = selectedApp.toUpperCase();
+    syncAll();
+    showPage(2); showToast("Step 2");
+  }
+  function toPayConfirm(){
+    syncAll();
+    showPage(3); showToast("Step 3");
+  }
+  window.toPayStart = toPayStart;
+  window.toPayDetails = toPayDetails;
+  window.toPayConfirm = toPayConfirm;
+
+  function buildUPILink(upi, name, amount, note){
+    const p = new URLSearchParams();
+    p.set("pa", upi);
+    p.set("pn", name || "Invictus Student");
+    p.set("cu", "INR");
+    if(amount) p.set("am", String(amount));
+    if(note) p.set("tn", note);
+    return "upi://pay?" + p.toString();
+  }
+
+  function payUPI(){
+    const upi=document.getElementById("upiId").value.trim();
+    const name=(document.getElementById("payerName").value || "Invictus Student").trim();
+    const b = computeBreakdown();
+    const note=document.getElementById("note").value.trim();
+    if(!upi){ showToast("Enter college UPI ID"); return; }
+    showToast("Opening UPI app…");
+    window.location.href = buildUPILink(upi, name, b.total, note + " | " + selectedApp.toUpperCase());
+  }
+  window.payUPI = payUPI;
+
+  async function copyUPI(){
+    const upi=document.getElementById("upiId").value.trim();
+    try{ await navigator.clipboard.writeText(upi); showToast("Copied UPI ✅"); }
+    catch(e){ alert("UPI: "+upi); }
+  }
+  window.copyUPI = copyUPI;
+
+  function generateQR(){
+    const upi=document.getElementById("upiId").value.trim();
+    if(!upi){ showToast("Enter UPI first"); return; }
+    const b = computeBreakdown();
+    const note=document.getElementById("note").value.trim();
+    const upiLink = buildUPILink(upi, "Invictus", b.total, note);
+    const url = "https://api.qrserver.com/v1/create-qr-code/?size=340x340&data=" + encodeURIComponent(upiLink);
+    document.getElementById("qrBox").innerHTML =
+      '<div class="fw-black" style="font-weight:900">Scan to Pay</div><div class="text-secondary small mb-2">Use PhonePe / GPay / Paytm</div><img alt="UPI QR" src="'+url+'" style="width:280px;max-width:100%;border-radius:18px;box-shadow:0 12px 30px rgba(2,6,23,.12)">';
+    showToast("QR Generated ✅");
+  }
+  window.generateQR = generateQR;
+
+  function genTxnId(){
+    const r = Math.random().toString(16).slice(2,8).toUpperCase();
+    const t = Date.now().toString().slice(-6);
+    return "INV-" + t + "-" + r;
+  }
+
+  function markPaidDemo(){
+    const b = computeBreakdown();
+    document.getElementById('txnId').textContent = genTxnId();
+    document.getElementById('sProg').textContent = selectedProgram.code;
+    document.getElementById('sAmt').textContent = formatINR(b.total);
+    document.getElementById('sDate').textContent = new Date().toLocaleString('en-IN');
+    showPage(4);
+    showToast("Success ✅");
+  }
+  window.markPaidDemo = markPaidDemo;
+
+  // Enquiry demo (new)
+  function submitEnquiryDemo(){
+    const n = (document.getElementById('enName')?.value || '').trim();
+    const p = (document.getElementById('enPhone')?.value || '').trim();
+    if(!n || !p){ showToast("Enter name and phone"); return; }
+    showToast("Submitted ✅");
+  }
+  window.submitEnquiryDemo = submitEnquiryDemo;
+
+  // Placements modal
+  const placeModal = new bootstrap.Modal('#placeModal');
+  function openPlacement(title, desc, whatYouGet, outcome){
+    document.getElementById('placeTitle').textContent = title;
+    document.getElementById('placeDesc').textContent = desc;
+    document.getElementById('placeGet').textContent = whatYouGet;
+    document.getElementById('placeOut').textContent = outcome;
+    placeModal.show();
+    showToast("Opened ✅");
+  }
+  window.openPlacement = openPlacement;
+
+  window.addEventListener('load', ()=>{
+    renderPrograms();
+    syncAll();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invictus College - Engineering Excellence</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --brand: #8b1d1d;
+            --brand-light: #a82e2e;
+            --gold: #b48a3a;
+            --text: #111827;
+            --muted: #6b7280;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(180deg, #f6f3ee 0%, #eef2f7 60%, #f3f5f9 100%);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-25px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== NAVBAR STYLES ===== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(180, 138, 58, 0.15);
+            padding: 8px 0 !important;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 18px;
+            background: linear-gradient(135deg, var(--brand), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: var(--transition);
+            letter-spacing: -0.5px;
+            margin-right: 10px;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.08);
+        }
+
+        .nav-link {
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text) !important;
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 8px !important;
+            margin: 0 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--brand), var(--gold));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--brand) !important;
+            transform: translateY(-1px);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--brand) !important;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .btn-nav-cta {
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            color: white !important;
+            font-weight: 700;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 6px 12px !important;
+            border-radius: 50px;
+            border: none;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            margin-left: 2px;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(139, 29, 29, 0.2);
+        }
+
+        .btn-nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 29, 29, 0.3);
+            color: white !important;
+        }
+
+        .btn-nav-cta:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.4)),
+                        url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1400') center/cover no-repeat;
+            border-radius: 24px;
+            padding: 70px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            margin: 40px 0;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: pageEnter 0.7s ease-out;
+        }
+
+        .hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.8px;
+            margin-bottom: 20px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero .imp {
+            background: linear-gradient(135deg, var(--brand), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #374151;
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            animation: slideInLeft 0.8s ease-out 0.1s both;
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            color: white;
+            padding: 13px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-size: 11px;
+            box-shadow: 0 10px 25px rgba(139, 29, 29, 0.25);
+            border: none;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(139, 29, 29, 0.3);
+            color: white;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+            animation: slideInLeft 0.8s ease-out 0.3s both;
+        }
+
+        .stat {
+            display: flex;
+            gap: 14px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(180, 138, 58, 0.2), rgba(139, 29, 29, 0.1));
+            font-size: 24px;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .stat:hover .stat-icon {
+            transform: scale(1.15) rotate(5deg);
+            background: linear-gradient(135deg, rgba(180, 138, 58, 0.4), rgba(139, 29, 29, 0.2));
+        }
+
+        .stat-value {
+            font-weight: 900;
+            font-size: 26px;
+            line-height: 1;
+            color: var(--text);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            border-radius: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: linear-gradient(135deg, rgba(139, 29, 29, 0.95), rgba(180, 138, 58, 0.85));
+            color: white;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(139, 29, 29, 0.2);
+            transition: var(--transition);
+        }
+
+        .card:hover .card-badge {
+            transform: scale(1.08);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            margin: 60px 0;
+            padding: 48px;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.7s ease-out;
+        }
+
+        .section h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            color: var(--text);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--text), var(--brand));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section p {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        /* ===== GRIDS ===== */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.8));
+            padding: 32px 20px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(180, 138, 58, 0.12);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--brand), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+            border-color: var(--gold);
+        }
+
+        .stat-card .big {
+            font-size: 40px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--brand), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== PAYMENT METHODS ===== */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .payment-option {
+            background: #fff;
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 20px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-option:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(180, 138, 58, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .payment-option:active {
+            transform: translateY(-2px);
+        }
+
+        .payment-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .payment-option:hover .payment-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .payment-option b {
+            display: block;
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 4px;
+            font-weight: 800;
+        }
+
+        .payment-option small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #111827 100%);
+            color: #e5e7eb;
+            padding: 48px 0 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(180, 138, 58, 0.15);
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer h5 {
+            color: var(--gold);
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        /* ===== LOADER ===== */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+
+        .page-loader.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 45px;
+            height: 45px;
+            border: 4px solid rgba(139, 29, 29, 0.1);
+            border-top: 4px solid var(--brand);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .nav-link {
+                font-size: 9px;
+                padding: 3px 6px !important;
+            }
+
+            .btn-nav-cta {
+                font-size: 8px;
+                padding: 5px 10px !important;
+            }
+
+            .hero {
+                padding: 50px 24px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .section {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 16px;
+                margin-right: 8px;
+            }
+
+            .nav-link {
+                font-size: 8px;
+                padding: 3px 5px !important;
+                margin: 0 0.3px;
+            }
+
+            .btn-nav-cta {
+                font-size: 7px;
+                padding: 4px 8px !important;
+                margin-left: 1px;
+            }
+
+            .hero {
+                padding: 40px 16px;
+                margin: 20px 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+
+            .section {
+                padding: 24px 16px;
+                margin: 40px 0;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .stat-card .big {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 6px 0 !important;
+            }
+
+            .navbar-brand {
+                font-size: 14px;
+                margin-right: 4px;
+            }
+
+            .nav-link {
+                font-size: 7px;
+                padding: 2px 4px !important;
+                margin: 0 0.2px;
+            }
+
+            .btn-nav-cta {
+                font-size: 6px;
+                padding: 3px 6px !important;
+                margin-left: 0.5px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .stat-value {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE LOADER -->
+    <div class="page-loader" id="pageLoader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-lg">
+            <a class="navbar-brand" href="#home">🎓 INVICTUS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home" onclick="scrollToSection(event, 'home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#intro" onclick="scrollToSection(event, 'intro')">Intro</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#programs" onclick="scrollToSection(event, 'programs')">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#dept" onclick="scrollToSection(event, 'dept')">Depts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#youtube" onclick="scrollToSection(event, 'youtube')">YouTube</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#placements" onclick="scrollToSection(event, 'placements')">Place</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#payments" onclick="scrollToSection(event, 'payments')">Pay</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" onclick="scrollToSection(event, 'contact')">Contact</a></li>
+                    <li class="nav-item ms-1"><button class="btn btn-nav-cta" onclick="scrollToSection(event, 'contact')">Apply</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container-lg">
+        <!-- HOME -->
+        <div id="home">
+            <section class="hero">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <h1>Engineering<br>the <span class="imp">Impossible.</span></h1>
+                        <p>Admissions 2026 • Industry-ready training • Strong placements • High-tech labs</p>
+                        <button class="btn btn-cta" onclick="scrollToSection(event, 'contact')">🚀 Start Your Journey</button>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-icon">🏅</div>
+                                <div>
+                                    <div class="stat-value">98%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-icon">🔬</div>
+                                <div>
+                                    <div class="stat-value">120+</div>
+                                    <div class="stat-label">Labs</div>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-icon">💼</div>
+                                <div>
+                                    <div class="stat-value">45 LPA</div>
+                                    <div class="stat-label">Peak Package</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="card">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="Campus">
+                            <div class="card-badge">Campus Life</div>
+                            <div class="card-body">
+                                <h5 class="card-title">Premier Campus</h5>
+                                <p class="card-text text-muted small">Projects • Labs • Mentoring</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- INTRODUCTION -->
+        <div id="intro">
+            <section class="section">
+                <h2>Welcome to Invictus College</h2>
+                <p>Invictus College of Engineering & Technology is a premier institution dedicated to nurturing tomorrow's engineers and leaders with world-class education and industry exposure.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h4 style="color: var(--brand); margin-bottom: 12px;">🎯 Mission</h4>
+                        <p>To provide quality engineering education that transforms talented individuals into competent professionals with technical expertise and ethical values.</p>
+                        
+                        <h4 style="color: var(--brand); margin-bottom: 12px; margin-top: 20px;">💡 Excellence</h4>
+                        <p>Curriculum designed by industry experts and regularly updated to match global standards.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 style="color: var(--brand); margin-bottom: 12px;">👁️ Vision</h4>
+                        <p>To be recognized as a center of excellence in engineering education and innovation globally.</p>
+                        
+                        <h4 style="color: var(--brand); margin-bottom: 12px; margin-top: 20px;">🔬 Facilities</h4>
+                        <p>120+ high-tech labs, research centers, modern classrooms, and comprehensive library infrastructure.</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 36px; margin-bottom: 20px; color: var(--text);">Key Achievements</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="big">98%</div>
+                        <div class="label">Placement Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="big">₹45 LPA</div>
+                        <div class="label">Highest Package</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="big">120+</div>
+                        <div class="label">Labs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="big">500+</div>
+                        <div class="label">Faculty</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PROGRAMS -->
+        <div id="programs">
+            <section class="section">
+                <h2>Academic Programs</h2>
+                <p>Choose from our diverse range of engineering programs designed for your career growth</p>
+                
+                <div class="programs-grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="CSE">
+                        <div class="card-badge">CSE</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Computer Science</h5>
+                            <p class="card-text text-muted small">Coding & Software Development</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1581092581562-40aa08e78837?w=400" alt="Mechanical">
+                        <div class="card-badge">MECH</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Mechanical</h5>
+                            <p class="card-text text-muted small">Design & Innovation</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400" alt="ECE">
+                        <div class="card-badge">ECE</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Electronics</h5>
+                            <p class="card-text text-muted small">Circuits & Systems</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400" alt="Civil">
+                        <div class="card-badge">CIVIL</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Civil</h5>
+                            <p class="card-text text-muted small">Infrastructure</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400" alt="AI/DS">
+                        <div class="card-badge">AI/DS</div>
+                        <div class="card-body">
+                            <h5 class="card-title">AI & Data Science</h5>
+                            <p class="card-text text-muted small">Artificial Intelligence</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400" alt="MBA">
+                        <div class="card-badge">MBA</div>
+                        <div class="card-body">
+                            <h5 class="card-title">MBA</h5>
+                            <p class="card-text text-muted small">Leadership</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- DEPARTMENTS -->
+        <div id="dept">
+            <section class="section">
+                <h2>Departments</h2>
+                <p>Our well-established departments provide specialized education and research opportunities</p>
+                
+                <div class="row mt-4 g-3">
+                    <div class="col-md-4">
+                        <div style="background: linear-gradient(135deg, rgba(139,29,29,.1), rgba(180,138,58,.1)); padding: 24px; border-radius: 16px; border-left: 4px solid var(--brand);">
+                            <h5 style="color: var(--brand); margin-bottom: 12px;">💻 Computer Science & IT</h5>
+                            <p style="font-size: 14px;">Latest programming languages, cloud computing, AI/ML specializations</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: linear-gradient(135deg, rgba(139,29,29,.1), rgba(180,138,58,.1)); padding: 24px; border-radius: 16px; border-left: 4px solid var(--brand);">
+                            <h5 style="color: var(--brand); margin-bottom: 12px;">⚙️ Mechanical Engineering</h5>
+                            <p style="font-size: 14px;">Design, manufacturing, robotics, and advanced mechanics</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: linear-gradient(135deg, rgba(139,29,29,.1), rgba(180,138,58,.1)); padding: 24px; border-radius: 16px; border-left: 4px solid var(--brand);">
+                            <h5 style="color: var(--brand); margin-bottom: 12px;">📡 Electronics & Communication</h5>
+                            <p style="font-size: 14px;">Signal processing, embedded systems, VLSI design</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- YOUTUBE -->
+        <div id="youtube">
+            <section class="section">
+                <h2>Videos & Resources</h2>
+                <p>Check out our video resources and campus highlights</p>
+                
+                <div class="row mt-4 g-3">
+                    <div class="col-md-4">
+                        <div style="background: #000; border-radius: 16px; padding: 20px; text-align: center;">
+                            <div style="width: 100%; padding-bottom: 56.25%; position: relative; background: rgba(255,255,255,.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: white; font-size: 48px;">▶️</span>
+                            </div>
+                            <p style="color: var(--text); margin-top: 16px; font-weight: 700;">Campus Tour</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: #000; border-radius: 16px; padding: 20px; text-align: center;">
+                            <div style="width: 100%; padding-bottom: 56.25%; position: relative; background: rgba(255,255,255,.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: white; font-size: 48px;">▶️</span>
+                            </div>
+                            <p style="color: var(--text); margin-top: 16px; font-weight: 700;">Student Stories</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: #000; border-radius: 16px; padding: 20px; text-align: center;">
+                            <div style="width: 100%; padding-bottom: 56.25%; position: relative; background: rgba(255,255,255,.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: white; font-size: 48px;">▶️</span>
+                            </div>
+                            <p style="color: var(--text); margin-top: 16px; font-weight: 700;">Events</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PLACEMENTS -->
+        <div id="placements">
+            <section class="section">
+                <h2>Campus Placements</h2>
+                <p>Our students are placed at leading companies with competitive packages</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="big">98%</div>
+                        <div class="label">Placed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="big">₹45 LPA</div>
+                        <div class="label">Highest</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="big">₹15 LPA</div>
+                        <div class="label">Average</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="big">500+</div>
+                        <div class="label">Companies</div>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 36px; margin-bottom: 16px; color: var(--text); font-weight: 900;">Top Recruiting Companies</h4>
+                <div class="row g-2">
+                    <div class="col-6 col-sm-4 col-md-2"><div class="p-3 text-center bg-white rounded border" style="font-weight: 800; color: var(--brand); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(139,29,29,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">Google</div></div>
+                    <div class="col-6 col-sm-4 col-md-2"><div class="p-3 text-center bg-white rounded border" style="font-weight: 800; color: var(--brand); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(139,29,29,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">Microsoft</div></div>
+                    <div class="col-6 col-sm-4 col-md-2"><div class="p-3 text-center bg-white rounded border" style="font-weight: 800; color: var(--brand); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(139,29,29,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">Amazon</div></div>
+                    <div class="col-6 col-sm-4 col-md-2"><div class="p-3 text-center bg-white rounded border" style="font-weight: 800; color: var(--brand); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(139,29,29,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">Goldman</div></div>
+                    <div class="col-6 col-sm-4 col-md-2"><div class="p-3 text-center bg-white rounded border" style="font-weight: 800; color: var(--brand); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(139,29,29,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">JP Morgan</div></div>
+                    <div class="col-6 col-sm-4 col-md-2"><div class="p-3 text-center bg-white rounded border" style="font-weight: 800; color: var(--brand); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(139,29,29,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">Infosys</div></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div id="payments">
+            <section class="section">
+                <h2>Payment Options</h2>
+                <p>Choose from our secure and convenient payment methods</p>
+                
+                <div style="background: linear-gradient(135deg, rgba(180,138,58,.08), rgba(139,29,29,.06)); border: 1px solid rgba(180,138,58,.2); border-radius: 18px; padding: 36px; margin-top: 32px;">
+                    <h4 style="color: var(--brand); margin-bottom: 8px; font-weight: 900;">💳 Secure Payment Gateway</h4>
+                    <p style="color: var(--muted); margin-bottom: 24px; font-weight: 600; font-size: 14px;">100% Secure • SSL Encrypted • Instant Processing</p>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-option" onclick="showPaymentAlert('PhonePe')">
+                            <span class="payment-icon">📱</span>
+                            <b>PhonePe</b>
+                            <small>UPI Transfer</small>
+                        </div>
+                        <div class="payment-option" onclick="showPaymentAlert('Google Pay')">
+                            <span class="payment-icon">🔵</span>
+                            <b>Google Pay</b>
+                            <small>Fast & Secure</small>
+                        </div>
+                        <div class="payment-option" onclick="showPaymentAlert('Paytm')">
+                            <span class="payment-icon">💰</span>
+                            <b>Paytm</b>
+                            <small>Wallet/UPI</small>
+                        </div>
+                        <div class="payment-option" onclick="showPaymentAlert('NetBanking')">
+                            <span class="payment-icon">🏧</span>
+                            <b>NetBanking</b>
+                            <small>All Banks</small>
+                        </div>
+                        <div class="payment-option" onclick="showPaymentAlert('Credit Card')">
+                            <span class="payment-icon">💳</span>
+                            <b>Credit Card</b>
+                            <small>Visa/MC</small>
+                        </div>
+                        <div class="payment-option" onclick="showPaymentAlert('NEFT/RTGS')">
+                            <span class="payment-icon">🔐</span>
+                            <b>NEFT/RTGS</b>
+                            <small>Direct Transfer</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT -->
+        <div id="contact">
+            <section class="section">
+                <h2>Contact & Apply</h2>
+                <p>Get in touch and submit your application today</p>
+                
+                <div class="row mt-4">
+                    <div class="col-lg-6">
+                        <h4 style="color: var(--brand); margin-bottom: 20px;">📝 Application Form</h4>
+                        <form onsubmit="handleSubmit(event)">
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 700;">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Your full name" required style="border-radius: 10px; border: 2px solid rgba(0,0,0,.08); padding: 10px 14px; transition: var(--transition);" onfocus="this.style.borderColor='var(--gold)';this.style.boxShadow='0 0 0 3px rgba(180,138,58,.1)'" onblur="this.style.borderColor='rgba(0,0,0,.08)';this.style.boxShadow='none'">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 700;">Email</label>
+                                <input type="email" class="form-control" placeholder="your.email@example.com" required style="border-radius: 10px; border: 2px solid rgba(0,0,0,.08); padding: 10px 14px; transition: var(--transition);" onfocus="this.style.borderColor='var(--gold)';this.style.boxShadow='0 0 0 3px rgba(180,138,58,.1)'" onblur="this.style.borderColor='rgba(0,0,0,.08)';this.style.boxShadow='none'">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 700;">Phone</label>
+                                <input type="tel" class="form-control" placeholder="+91 XXXXXXXXXX" required style="border-radius: 10px; border: 2px solid rgba(0,0,0,.08); padding: 10px 14px; transition: var(--transition);" onfocus="this.style.borderColor='var(--gold)';this.style.boxShadow='0 0 0 3px rgba(180,138,58,.1)'" onblur="this.style.borderColor='rgba(0,0,0,.08)';this.style.boxShadow='none'">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 700;">Program</label>
+                                <select class="form-select" required style="border-radius: 10px; border: 2px solid rgba(0,0,0,.08); padding: 10px 14px; transition: var(--transition);" onfocus="this.style.borderColor='var(--gold)';this.style.boxShadow='0 0 0 3px rgba(180,138,58,.1)'" onblur="this.style.borderColor='rgba(0,0,0,.08)';this.style.boxShadow='none'">
+                                    <option value="">-- Select --</option>
+                                    <option>B.Tech CSE</option>
+                                    <option>B.Tech Mechanical</option>
+                                    <option>B.Tech ECE</option>
+                                    <option>B.Tech Civil</option>
+                                    <option>B.Tech AI/DS</option>
+                                    <option>MBA</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-cta w-100">Submit Application</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-6">
+                        <h4 style="color: var(--brand); margin-bottom: 20px;">📞 Contact Info</h4>
+                        <p><strong>📍 Address:</strong><br>Invictus College, Technology Park<br>City, State 500000</p>
+                        <p style="margin-top: 16px;"><strong>📞 Phone:</strong><br>Admissions: +91 9876543210</p>
+                        <p style="margin-top: 16px;"><strong>📧 Email:</strong><br>admissions@invictus.edu</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-5 mt-4">
+        <div class="container-lg">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h5>🎓 Invictus College</h5>
+                    <p style="font-size: 14px;">Empowering Engineers • Leading Innovation • Building Future Leaders</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5 style="margin-bottom: 12px;">Quick Links</h5>
+                    <ul style="list-style: none; padding: 0; font-size: 14px;">
+                        <li><a href="#home" onclick="scrollToSection(event, 'home')">Home</a></li>
+                        <li><a href="#intro" onclick="scrollToSection(event, 'intro')">Introduction</a></li>
+                        <li><a href="#programs" onclick="scrollToSection(event, 'programs')">Programs</a></li>
+                        <li><a href="#contact" onclick="scrollToSection(event, 'contact')">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,.1); margin: 20px 0;">
+            <div class="text-center" style="font-size: 13px;">
+                © 2026 Invictus ICET. All Rights Reserved. | <a href="#">Privacy</a> | <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function scrollToSection(event, sectionId) {
+            event.preventDefault();
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+            const collapse = document.querySelector('.navbar-collapse');
+            if (collapse.classList.contains('show')) {
+                new bootstrap.Collapse(collapse, { toggle: true });
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            document.querySelectorAll('[id]').forEach(section => {
+                if (scrollY >= section.offsetTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            document.getElementById('pageLoader').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('pageLoader').classList.remove('active');
+                alert('✅ Application submitted!\nWe will contact you soon.');
+                event.target.reset();
+            }, 1200);
+        }
+
+        function showPaymentAlert(method) {
+            document.getElementById('pageLoader').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('pageLoader').classList.remove('active');
+                alert(`💳 ${method}\n✅ Secure Gateway\n🔒 SSL Encrypted`);
+            }, 800);
+        }
+    </script>
+</body>
+</html>
